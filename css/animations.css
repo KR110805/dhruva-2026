@@ -1,0 +1,78 @@
+/* ANIMATIONS */
+
+/* Simple Pulse */
+@keyframes pulseRed {
+    0% {
+        text-shadow: 0 0 10px var(--accent-red-glow);
+        opacity: 0.8;
+    }
+
+    50% {
+        text-shadow: 0 0 25px var(--accent-red), 0 0 10px var(--accent-red);
+        opacity: 1;
+    }
+
+    100% {
+        text-shadow: 0 0 10px var(--accent-red-glow);
+        opacity: 0.8;
+    }
+}
+
+/* Glitch Effect Keyframes */
+/* Applied via class logic usually, but here is a simple keyframe set we can reuse */
+@keyframes glitch-skew {
+    0% {
+        transform: skew(0deg);
+    }
+
+    10% {
+        transform: skew(-2deg);
+    }
+
+    20% {
+        transform: skew(2deg);
+    }
+
+    30% {
+        transform: skew(0deg);
+    }
+
+    100% {
+        transform: skew(0deg);
+    }
+}
+
+/* LIGHTNING EFFECT */
+#lightning-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(140, 10, 10, 0.4);
+    /* Dark Red Flash */
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    /* Above background, below UI text */
+    mix-blend-mode: hard-light;
+    /* Intense blending */
+    transition: opacity 0.05s ease-out;
+    /* Fast fade out */
+}
+
+/* --- PAGE TRANSITIONS --- */
+body {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+body.page-visible {
+    opacity: 1;
+}
+
+body.page-fade-out {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.35s ease-in-out;
+}

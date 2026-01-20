@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAY 3 — THE FINAL STAND</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700&family=Orbitron:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* --- SCOPED DAY 3 STYLES --- */
+        :root {
+            --day3-red: #bb0a1e;
+            /* Deep Blood Red */
+            --day3-red-glow: rgba(187, 10, 30, 0.7);
+            --day3-dark: #000000;
+            --day3-accent: #ff0033;
+            --accent-red: #e50914;
+        }
+
+        body {
+            background-color: #000;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden !important;
+        }
+
+        #red-ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(120, 0, 0, 0.25) 0%, transparent 80%);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 3s ease;
+        }
+
+        #red-ambient-glow.visible {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .day-hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/DAY 3 image.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            filter: grayscale(100%) brightness(0.3) contrast(200%) sepia(100%) hue-rotate(-65deg) saturate(800%) blur(2px);
+            z-index: -1;
+            animation: bgCorruption 8s infinite alternate;
+        }
+
+        @keyframes bgCorruption {
+            0% {
+                filter: grayscale(100%) brightness(0.3) contrast(200%) sepia(100%) hue-rotate(-65deg) saturate(800%) blur(2px);
+            }
+
+            95% {
+                filter: grayscale(100%) brightness(0.3) contrast(200%) sepia(100%) hue-rotate(-65deg) saturate(800%) blur(2px);
+            }
+
+            96% {
+                filter: grayscale(100%) brightness(0.5) contrast(300%) sepia(100%) hue-rotate(-30deg) saturate(1000%) blur(0px);
+                transform: scale(1.02);
+            }
+
+            97% {
+                filter: grayscale(100%) brightness(0.2) contrast(150%) sepia(100%) hue-rotate(-90deg) saturate(500%) blur(5px);
+                transform: scale(0.98);
+            }
+
+            100% {
+                filter: grayscale(100%) brightness(0.3) contrast(200%) sepia(100%) hue-rotate(-65deg) saturate(800%) blur(2px);
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .chapter-title {
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            color: #fff;
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 0 0 50px var(--day3-red-glow);
+            animation: heroRevealDay3 3s cubic-bezier(0.19, 1, 0.22, 1) forwards, chromaticText 4s infinite;
+            opacity: 0;
+            position: relative;
+        }
+
+        @keyframes chromaticText {
+            0% {
+                text-shadow: 2px 0 0 rgba(255, 0, 0, 0.5), -2px 0 0 rgba(0, 255, 255, 0.5), 0 0 50px var(--day3-red-glow);
+            }
+
+            2% {
+                text-shadow: 5px 0 0 rgba(255, 0, 0, 0.8), -5px 0 0 rgba(0, 255, 255, 0.8), 0 0 50px var(--day3-red-glow);
+                transform: translate(2px, 1px);
+            }
+
+            4% {
+                text-shadow: -5px 0 0 rgba(255, 0, 0, 0.8), 5px 0 0 rgba(0, 255, 255, 0.8), 0 0 50px var(--day3-red-glow);
+                transform: translate(-2px, -1px);
+            }
+
+            5% {
+                text-shadow: 2px 0 0 rgba(255, 0, 0, 0.5), -2px 0 0 rgba(0, 255, 255, 0.5), 0 0 50px var(--day3-red-glow);
+                transform: translate(0);
+            }
+
+            100% {
+                text-shadow: 2px 0 0 rgba(255, 0, 0, 0.5), -2px 0 0 rgba(0, 255, 255, 0.5), 0 0 50px var(--day3-red-glow);
+            }
+        }
+
+        .chapter-subtitle {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--day3-accent);
+            letter-spacing: 10px;
+            margin-top: 20px;
+            animation: fadeInUp 1.5s ease-out 1s forwards;
+            opacity: 0;
+            text-shadow: 0 0 20px var(--day3-red-glow);
+        }
+
+        @keyframes heroRevealDay3 {
+            0% {
+                opacity: 0;
+                transform: scale(1.5) translateY(50px);
+                filter: blur(30px) brightness(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        /* Timeline & Cards */
+        .timeline-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--day3-accent), transparent);
+            box-shadow: 0 0 25px var(--day3-red-glow);
+            transform: translateX(-50%);
+            animation: lineFlicker 5s infinite;
+        }
+
+        @keyframes lineFlicker {
+
+            0%,
+            90%,
+            100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 25px var(--day3-red-glow));
+            }
+
+            92% {
+                opacity: 0.2;
+                filter: drop-shadow(0 0 5px var(--day3-red-glow));
+            }
+
+            94% {
+                opacity: 0.8;
+            }
+
+            96% {
+                opacity: 0.1;
+            }
+
+            98% {
+                opacity: 1;
+            }
+        }
+
+        .day-narrative {
+            text-align: center;
+            font-family: var(--font-body);
+            color: #ddd;
+            font-style: italic;
+            margin-bottom: 80px;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+            animation: fadeIn 3s ease-in;
+        }
+
+        .event-card {
+            background: rgba(5, 0, 0, 0.98);
+            border: 2px solid rgba(187, 10, 30, 0.5);
+            padding: 40px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            backdrop-filter: blur(30px);
+            overflow: visible;
+            /* To allow glitch overflow */
+            border-radius: 0;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .event-card::before,
+        .event-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(187, 10, 30, 0.2);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .event-card:hover {
+            transform: scale(1.1) rotateX(5deg) rotateY(-5deg) rotateZ(0.5deg);
+            border-color: var(--day3-accent);
+            box-shadow: 0 0 60px rgba(187, 10, 30, 0.4);
+            background: rgba(15, 0, 0, 0.98);
+        }
+
+        .event-card:hover::before {
+            opacity: 1;
+            animation: glitchLayer1 0.4s infinite alternate;
+        }
+
+        .event-card:hover::after {
+            opacity: 1;
+            animation: glitchLayer2 0.3s infinite alternate-reverse;
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        @keyframes glitchLayer1 {
+            0% {
+                transform: translate(4px, -2px);
+                clip-path: inset(10% 0 40% 0);
+            }
+
+            50% {
+                transform: translate(-4px, 2px);
+                clip-path: inset(50% 0 10% 0);
+            }
+
+            100% {
+                transform: translate(4px, -2px);
+                clip-path: inset(10% 0 40% 0);
+            }
+        }
+
+        @keyframes glitchLayer2 {
+            0% {
+                transform: translate(-3px, 3px);
+                clip-path: inset(40% 0 10% 0);
+            }
+
+            50% {
+                transform: translate(3px, -3px);
+                clip-path: inset(10% 0 50% 0);
+            }
+
+            100% {
+                transform: translate(-3px, 3px);
+                clip-path: inset(40% 0 10% 0);
+            }
+        }
+
+        .card-content h3 {
+            font-family: var(--font-heading);
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover h3 {
+            color: var(--day3-accent);
+            text-shadow: 0 0 30px var(--day3-red-glow);
+            letter-spacing: 8px;
+        }
+
+        .event-time {
+            font-family: var(--font-heading);
+            color: var(--day3-accent);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Shattered Shapes for Day 3 */
+        .shape-1 {
+            clip-path: polygon(2% 0%, 100% 0%, 98% 80%, 100% 100%, 0% 100%, 5% 85%);
+        }
+
+        .shape-2 {
+            clip-path: polygon(0% 10%, 10% 0%, 100% 0%, 95% 90%, 85% 100%, 0% 100%);
+        }
+
+        .shape-3 {
+            clip-path: polygon(0% 0%, 90% 5%, 100% 0%, 100% 100%, 10% 95%, 0% 100%);
+        }
+
+        @keyframes intenseGlitch {
+            0% {
+                transform: translate(0) scale(1);
+                filter: hue-rotate(0deg);
+            }
+
+            10% {
+                transform: translate(-3px, 2px) scale(1.01);
+                filter: hue-rotate(5deg);
+            }
+
+            20% {
+                transform: translate(3px, -2px) scale(0.99);
+            }
+
+            30% {
+                transform: translate(-2px, -3px) rotate(0.1deg);
+                filter: hue-rotate(-5deg);
+            }
+
+            40% {
+                transform: translate(2px, 3px);
+            }
+
+            100% {
+                transform: translate(0) scale(1);
+            }
+        }
+
+        .event-card:hover {
+            animation: intenseGlitch 0.2s infinite;
+        }
+
+
+
+        /* Scroll Reveal Animations */
+        .event-node {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            filter: blur(10px);
+        }
+
+        .event-node.reveal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .event-node.left.reveal {
+            animation: revealLeft 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        .event-node.right.reveal {
+            animation: revealRight 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes revealLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) skewX(5deg);
+                filter: blur(15px) brightness(2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) skewX(0);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        @keyframes revealRight {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) skewX(-5deg);
+                filter: blur(15px) brightness(2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) skewX(0);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .chapter-title {
+                font-size: 2.5rem;
+                letter-spacing: 12px;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .event-node {
+                padding-left: 50px !important;
+                text-align: left !important;
+            }
+
+            .event-node.left,
+            .event-node.right {
+                margin-left: 0;
+                transform: translateX(-20px);
+            }
+
+            .event-node.reveal {
+                transform: translateX(0);
+                animation: fadeInUp 0.8s ease-out forwards;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="crt-overlay"></div>
+    <div class="vignette"></div>
+    <canvas id="ash-canvas"></canvas>
+    <div id="lightning-overlay"></div>
+
+    <nav id="navbar" class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="day1.html">Day 1</a></li>
+            <li><a href="day2.html">Day 2</a></li>
+            <li><a href="day3.html">Day 3</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="photobooth.html">Photo Booth</a></li>
+        </ul>
+    </nav>
+
+    <div id="audio-control" class="audio-control">
+        <button id="mute-btn" aria-label="Toggle Sound"
+            style="background: none; border: none; padding: 0; cursor: pointer; width: 100%; height: 100%;">
+            <img src="assets/images/audio on.png" alt="Audio On" class="sound-img on">
+        </button>
+    </div>
+
+    <div id="red-ambient-glow"></div>
+
+    <main id="main-content">
+        <!-- SECTION 1: HERO -->
+        <section class="day-hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <p class="chapter-subtitle">DAY 3</p>
+                <h1 class="chapter-title">THE FINAL STAND</h1>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <!-- SECTION 2: TIMELINE -->
+        <section id="timeline" class="timeline-section">
+            <div class="timeline-line"></div>
+            <div class="day-container" id="day-3">
+                <div class="day-narrative">THE GAUNTLET IS THROWN. THE VOID IS HUNGRY. THIS IS THE FINAL STAND.</div>
+
+                <div class="event-node left">
+                    <div class="event-time">08:30 AM</div>
+                    <div class="event-card shape-1" data-event-id="hunger-games">
+                        <div class="card-content">
+                            <h3>HUNGER GAMES</h3>
+                            <p>ACADEMIC BUILDING (1ST FLOOR)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node right">
+                    <div class="event-time">09:30 AM</div>
+                    <div class="event-card shape-2" data-event-id="shark-tank">
+                        <div class="card-content">
+                            <h3>I2IT SHARK TANK</h3>
+                            <p>ACADEMIC BLOCK (A-121)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node left">
+                    <div class="event-time">11:00 AM</div>
+                    <div class="event-card shape-3" data-event-id="techquest">
+                        <div class="card-content">
+                            <h3>TECHQUEST</h3>
+                            <p>A-314</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node right">
+                    <div class="event-time">01:00 PM</div>
+                    <div class="event-card shape-1" data-event-id="ipl-auction">
+                        <div class="card-content">
+                            <h3>IPL AUCTION</h3>
+                            <p>ACADEMIC BLOCK (A-307)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node left">
+                    <div class="event-time">01:00 PM</div>
+                    <div class="event-card shape-2" data-event-id="squid-game">
+                        <div class="card-content">
+                            <h3>SQUID GAME</h3>
+                            <p>BESIDES PPCRC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node right">
+                    <div class="event-time">05:00 PM</div>
+                    <div class="event-card shape-3" data-event-id="dance-competition">
+                        <div class="card-content">
+                            <h3>DANCE COMPETITION</h3>
+                            <p>STAGE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node left">
+                    <div class="event-time">07:00 PM</div>
+                    <div class="event-card shape-1" data-event-id="fashion-show">
+                        <div class="card-content">
+                            <h3>FASHION SHOW</h3>
+                            <p>STAGE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-node center" style="width: 80%; left: 10%; text-align: center;">
+                    <div class="event-time">07:30 PM</div>
+                    <div class="event-card shape-2" data-event-id="dj-night"
+                        style="border-color: var(--day3-accent); box-shadow: 0 0 40px var(--day3-red-glow);">
+                        <div class="card-content">
+                            <h3 style="font-size: 2.5rem; color: var(--day3-accent);">DJ NIGHT</h3>
+                            <p>THE GRAND FINALE • STAGE</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EVENT MODALS (STATIC) -->
+        <div class="modal-overlay" data-event-id="hunger-games">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="HUNGER GAMES">HUNGER GAMES</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 08:30 AM</p>
+                        <p><strong>VENUE:</strong> ACADEMIC BUILDING (1ST FLOOR)</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Sumit Chaskar <br> <span style="font-size: 0.8rem; color: #888;">+91 93738
+                                            66007</span></li>
+                                    <li>Prathamesh Pawar <br> <span style="font-size: 0.8rem; color: #888;">+91 77750
+                                            38155</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Yogiraj Deshmukh</li>
+                                    <li>Prof. Asawari Bhalerao</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEwmQy-N1KmA0DScnL9lPGSfCBeTUDkES-t-Lfyqji3l7sug/viewform"
+                        target="_blank" class="register-btn">REGISTER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="shark-tank">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="I2IT SHARK TANK">I2IT SHARK TANK</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 09:30 AM</p>
+                        <p><strong>VENUE:</strong> ACADEMIC BLOCK (A-121)</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Sarvesh Panpaliya <br> <span style="font-size: 0.8rem; color: #888;">+91 95034
+                                            83291</span></li>
+                                    <li>Samarth Uttampalle <br> <span style="font-size: 0.8rem; color: #888;">+91 72492
+                                            21605</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Dr. Rajesh Chowdhary</li>
+                                    <li>Dr. Sandip Patil</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdoMOH1rt3zu6AP_pvqj3E_HTjtvPXqbuK4Rxk3N222LfiCPQ/viewform"
+                        target="_blank" class="register-btn">REGISTER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="techquest">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="TECHQUEST">TECHQUEST</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 11:00 AM</p>
+                        <p><strong>VENUE:</strong> A-314</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Ashutosh Mali <br> <span style="font-size: 0.8rem; color: #888;">+91 97645
+                                            15155</span></li>
+                                    <li>Radhika Sharma <br> <span style="font-size: 0.8rem; color: #888;">+91 86260
+                                            98491</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Poonam Deokar</li>
+                                    <li>Prof. Monali Deshmukh</li>
+                                    <li>Prof. Suvarna Bhagwat</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScm11R_vBIOF7tsHARlbGAWjGyyFkj53P4-r7H2TyQKLZfPzQ/viewform"
+                        target="_blank" class="register-btn">REGISTER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="ipl-auction">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="IPL AUCTION">IPL AUCTION</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 01:00 PM</p>
+                        <p><strong>VENUE:</strong> ACADEMIC BLOCK (A-307)</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Hariom Khaladkar <br> <span style="font-size: 0.8rem; color: #888;">+91 84217
+                                            41089</span></li>
+                                    <li>Ansh Tokase <br> <span style="font-size: 0.8rem; color: #888;">+91 88057
+                                            37755</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Rahul Joshi</li>
+                                    <li>Prof. Prashant Ahire</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdq912YG8NqohwWllEkVRbFTaEld1fIgLGtQX_A9Keuw52TVA/viewform"
+                        target="_blank" class="register-btn">REGISTER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="squid-game">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="SQUID GAME">SQUID GAME</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 01:00 PM</p>
+                        <p><strong>VENUE:</strong> BESIDES PPCRC</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Ashutosh Gadhave <br> <span style="font-size: 0.8rem; color: #888;">+91 72767
+                                            99954</span></li>
+                                    <li>Atharva Bejewar <br> <span style="font-size: 0.8rem; color: #888;">+91 76209
+                                            46964</span></li>
+                                    <li>Sanika Gaikwad <br> <span style="font-size: 0.8rem; color: #888;">+91 80105
+                                            12145</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Sonal Kulkarni</li>
+                                    <li>Prof. Pradnya Shinde</li>
+                                    <li>Prof. Ruplai Yeole</li>
+                                    <li>Dr. Varsha Deogavkar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHba5xUYH85_i7-XujDZAF9c-zRbWtiYy6J_7HH3I354IUwg/viewform"
+                        target="_blank" class="register-btn">REGISTER NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="dance-competition">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="DANCE COMPETITION">DANCE COMPETITION</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 05:00 PM</p>
+                        <p><strong>VENUE:</strong> STAGE</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Siddhi Deshmukh <br> <span style="font-size: 0.8rem; color: #888;">+91 70203
+                                            88458</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Shital Wadaganve</li>
+                                    <li>Prof. Roma Paliwal</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="register-btn disabled">ENTRIES CLOSED</a>
+                    <p class="reg-helper-text">Registrations for this event are no longer open.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="fashion-show">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="FASHION SHOW">FASHION SHOW</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 07:00 PM</p>
+                        <p><strong>VENUE:</strong> STAGE</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Aishwarya Kokate <br> <span style="font-size: 0.8rem; color: #888;">+91 87672
+                                            94896</span></li>
+                                    <li>Aditya Bidgar <br> <span style="font-size: 0.8rem; color: #888;">+91 89997
+                                            69704</span></li>
+                                    <li>Avanti Kumanwar <br> <span style="font-size: 0.8rem; color: #888;">+91 85549
+                                            82672</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>Prof. Vaidehi Banerjee</li>
+                                    <li>Mrs. Namita Shende</li>
+                                    <li>Prof. Minal Badgujar</li>
+                                    <li>Prof. Suvarna Sonone</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="register-btn disabled">ENTRIES CLOSED</a>
+                    <p class="reg-helper-text">Registrations for this event are no longer open.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" data-event-id="dj-night">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                    <h2 data-text="DJ NIGHT">DJ NIGHT</h2>
+                    <div class="modal-info">
+                        <p><strong>TIME:</strong> 07:30 PM</p>
+                        <p><strong>VENUE:</strong> STAGE</p>
+                        <div class="modal-coords">
+                            <div class="coord-group">
+                                <h4>STUDENT COORDINATORS</h4>
+                                <ul>
+                                    <li>Rajat Kulkarni <br> <span style="font-size: 0.8rem; color: #888;">+91 91724
+                                            29821</span></li>
+                                </ul>
+                            </div>
+                            <div class="coord-group">
+                                <h4>FACULTY COORDINATORS</h4>
+                                <ul>
+                                    <li>All HODs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="register-btn disabled">ENTRIES CLOSED</a>
+                    <p class="reg-helper-text">Registrations for this event are no longer open.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREMIUM CINEMATIC FOOTER -->
+        <footer class="cinematic-footer">
+            <div class="footer-glow-line"></div>
+
+            <div class="footer-container">
+                <!-- LEFT SECTION: IDENTITY -->
+                <div class="footer-section footer-left">
+                    <div class="footer-logos">
+                        <a href="https://www.isquareit.edu.in/" target="_blank" rel="noopener noreferrer"
+                            class="footer-logo-link">
+                            <div class="footer-logo-circle">
+                                <img src="assets/images/I²IT-Logo-New.png" alt="Logo" loading="lazy">
+                            </div>
+                        </a>
+                    </div>
+                    <div class="footer-identity">
+                        <h3>International Institute of Information Technology, Pune</h3>
+                    </div>
+                </div>
+
+                <!-- CENTER SECTION: BRANDING -->
+                <div class="footer-section footer-center">
+                    <h2 class="footer-title">DHRUVA 2026</h2>
+                    <p class="footer-tagline">Enter the Upside Down</p>
+                    <div class="footer-divider"></div>
+                    <p class="footer-craft">Crafted with ❤️ by the DHRUVA Tech Team</p>
+                </div>
+
+                <!-- RIGHT SECTION: CONNECT -->
+                <div class="footer-section footer-right">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/i2it.dhruva" class="social-link" aria-label="Instagram"
+                            target="_blank">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-1.205zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="footer-contact-info">
+                        <a href="mailto:dhruva@isquareit.edu.in" class="footer-link-subtle">dhruva@isquareit.edu.in</a>
+                        <a href="tel:+917020301029" class="footer-link-subtle">+91 7020301029</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM BAR -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 DHRUVA — All Rights Reserved</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DAY 3 IDENTITY & ATMOSPHERE ---
+            const ambientGlow = document.getElementById('red-ambient-glow');
+            if (ambientGlow) {
+                setTimeout(() => {
+                    ambientGlow.classList.add('visible');
+                }, 500);
+            }
+
+            // --- RARE RED LIGHTNING (Day 3 Intensity: Highest) ---
+            const lightningOverlay = document.getElementById('lightning-overlay');
+            const triggerLightning = () => {
+                if (!lightningOverlay) return;
+
+                // More frequent, shorter bursts for the finale
+                if (Math.random() < 0.015) {
+                    lightningOverlay.style.transition = 'none';
+                    lightningOverlay.style.backgroundColor = 'rgba(255, 0, 50, 0.6)';
+                    lightningOverlay.style.opacity = '1';
+
+                    setTimeout(() => {
+                        lightningOverlay.style.transition = 'opacity 0.15s ease-out';
+                        lightningOverlay.style.opacity = '0';
+                    }, 50 + Math.random() * 80);
+                }
+                requestAnimationFrame(triggerLightning);
+            };
+            triggerLightning();
+
+            // --- UI FLICKER EFFECT (Day 3 Scale) ---
+            const triggerUIFlicker = () => {
+                if (Math.random() < 0.005) {
+                    document.body.style.opacity = '0.7';
+                    setTimeout(() => {
+                        document.body.style.opacity = '1';
+                    }, 50 + Math.random() * 100);
+                }
+                requestAnimationFrame(triggerUIFlicker);
+            };
+            triggerUIFlicker();
+
+            // --- SCROLL REVEAL (Intersection Observer) ---
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('reveal');
+                        }, index * 100);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            document.querySelectorAll('.event-node').forEach(node => {
+                revealObserver.observe(node);
+            });
+        });
+    </script>
+</body>
+
+</html>
